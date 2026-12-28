@@ -1,0 +1,74 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Trello: Auto-Sync Watcher (on Save)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/push_tc_to_trello.py",
+        "--watch"
+      ],
+      "isBackground": true,
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": false
+      },
+      "problemMatcher": {
+        "owner": "trello-sync",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "menjalankan Full Sync ke Trello",
+          "endsPattern": "Menunggu perubahan berikutnya|Menunggu konfigurasi \\.env"
+        }
+      }
+    },
+    {
+      "label": "Trello: Setup Kredensial (.env)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/push_tc_to_trello.py",
+        "--setup"
+      ],
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Trello: Sync Sekarang (Full Sync)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/push_tc_to_trello.py"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
