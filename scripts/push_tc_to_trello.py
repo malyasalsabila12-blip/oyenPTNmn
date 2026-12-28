@@ -206,7 +206,8 @@ def infer_module_group(tc_id: str, md_path: Path) -> str:
 def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
     content = md_path.read_text(encoding="utf-8")
     lines = content.splitlines()
-    heading_re = re.compile(r"^###\s+(TC-[A-Z0-9-]+)\s+[—–-]\s+(.+?)\s*$")
+    # More flexible regex to match TC IDs with optional dashes/colons and titles
+    heading_re = re.compile(r"^###\s+(TC-[A-Z0-9-]+)(?:\s*[:—–-]\s*|\s+)(.+?)\s*$")
     row_re = re.compile(r"^\|\s*\*\*([^*]+)\*\*\s*\|\s*(.*?)\s*\|$")
 
     test_cases: list[TestCase] = []
@@ -545,16 +546,28 @@ def discover_tc_files(repo_root: Path, requested_files: list[str]) -> list[Path]
             paths.append(candidate)
         return paths
 
+    # Search for all relevant files: the unified file AND the test-cases directory
+    found: list[Path] = []
+    
     unified = repo_root / DEFAULT_TC_FILE
     if unified.is_file():
-        return [unified]
+        found.append(unified)
 
-    found = sorted(repo_root.glob("*_TC.md"))
+    # Scan test-cases directory recursively for all .md files
+    tc_dir = repo_root / "test-cases"
+    if tc_dir.is_dir():
+        found.extend(tc_dir.rglob("*.md"))
+
+    # Also scan for any *_TC.md files in root as fallback
+    for p in repo_root.glob("*_TC.md"):
+        if p not in found:
+            found.append(p)
+
     if not found:
         raise FileNotFoundError(
-            f"Neither {DEFAULT_TC_FILE} nor any *_TC.md files found in {repo_root}"
+            f"No test case files found in {repo_root} or {tc_dir}"
         )
-    return found
+    return sorted(list(set(found)))
 
 
 def parse_args() -> argparse.Namespace:
