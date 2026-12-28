@@ -119,6 +119,15 @@ Pengujian masih berlangsung dan dokumentasi akan terus diperbarui seiring dengan
 - Beberapa test case masih memerlukan pengujian lanjutan.
 - TC-140 dan seterusnya akan ditambahkan sesuai perkembangan pengujian.
 
+## Auto-Sync GitHub → Trello (GitHub Actions)
+
+Repository ini dilengkapi workflow [`.github/workflows/sync-trello.yml`](./.github/workflows/sync-trello.yml) dan skrip [`scripts/push_tc_to_trello.py`](./scripts/push_tc_to_trello.py) yang otomatis menyinkronkan seluruh Test Case di [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) ke Trello setiap kali ada `git push` baru ke branch `main`.
+
+Agar workflow berjalan otomatis, pastikan 3 **Repository Secrets** berikut sudah ditambahkan di **Settings → Secrets and variables → Actions**:
+- `TRELLO_API_KEY`
+- `TRELLO_TOKEN`
+- `TRELLO_BOARD_ID`
+
 ---
 
 **Project:** Oyen Tembus PTN  

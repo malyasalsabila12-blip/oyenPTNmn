@@ -1,0 +1,50 @@
+name: Sync Test Cases to Trello
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trello-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-trello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Trello secrets
+        env:
+          TRELLO_API_KEY: ${{ secrets.TRELLO_API_KEY }}
+          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
+          TRELLO_BOARD_ID: ${{ secrets.TRELLO_BOARD_ID }}
+        run: |
+          missing=0
+          for var in TRELLO_API_KEY TRELLO_TOKEN TRELLO_BOARD_ID; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing GitHub Actions secret: $var. Add it in Settings -> Secrets and variables -> Actions."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Sync TC & Evidence to Trello
+        env:
+          TRELLO_API_KEY: ${{ secrets.TRELLO_API_KEY }}
+          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
+          TRELLO_BOARD_ID: ${{ secrets.TRELLO_BOARD_ID }}
+          GITHUB_REPO_URL: https://github.com/${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+        run: python scripts/push_tc_to_trello.py
