@@ -30,31 +30,42 @@ Pengujian menggunakan pendekatan **Black Box Testing**, yaitu menguji aplikasi b
 
 Dokumentasi test case disusun berdasarkan halaman atau modul aplikasi.
 
-| Rentang TC | Modul / Halaman |
-|---|---|
-| TC-001 – TC-052 | Homepage |
-| TC-053 – TC-104 | Insight |
-| TC-105 – TC-122 | Insight – PTN |
-| TC-123 – TC-139 | Lainnya |
+| Rentang / Kode TC | Modul / Halaman | Lokasi |
+|---|---|---|
+| TC-001 – TC-052 | Homepage | [`test-cases/Homepage/`](./test-cases/Homepage) |
+| TC-053 – TC-104 | Insight | [`test-cases/Insight/`](./test-cases/Insight) |
+| TC-105 – TC-122 | Insight – PTN | [`test-cases/Insight/`](./test-cases/Insight) |
+| TC-123 – TC-139 | Lainnya | [`test-cases/Lainnya/`](./test-cases/Lainnya) |
+| `TC-LOG-01` – `TC-LOG-02`, `TC-SGN-01` – `TC-SGN-19` (21 TC) | Onboarding, Login & Sign Up | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
+| `TC-EXC-01` – `TC-EXC-50` (50 TC) | Exercise | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
+| `TC-PRM-01` – `TC-PRM-27` (27 TC) | Premium | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
 
-**Total dokumentasi sementara: 139 Test Cases.**
+**Total dokumentasi sementara: 237 Test Cases** (`139 TC` pada folder `test-cases/` + `98 TC` pada [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md)).
 
 ## Struktur Folder
 
 ```text
-test-cases/
-├── homepage/
-│   └── ...
-├── insight/
-│   └── shared/
-│       ├── TC-053.md
-│       ├── ...
-│       └── TC-122.md
-└── Lainnya/
-    └── Shared/
-        ├── TC-123.md
-        ├── ...
-        └── TC-150.md
+.
+├── README.md
+├── TEST_CASE_OYEN_TEMBUS_PTN.md   # 98 TC (Onboarding/Login, Exercise & Premium)
+├── evidence/
+│   ├── TC-001-...                 # Evidence Homepage / Insight / Lainnya
+│   ├── onboarding/                # Evidence TC-LOG & TC-SGN (14 file)
+│   ├── exercise/                  # Evidence TC-EXC (18 file)
+│   └── premium/                   # Evidence TC-PRM (21 file)
+└── test-cases/
+    ├── Homepage/
+    │   └── ...
+    ├── Insight/
+    │   └── Shared/
+    │       ├── TC-053.md
+    │       ├── ...
+    │       └── TC-122.md
+    └── Lainnya/
+        └── Shared/
+            ├── TC-123.md
+            ├── ...
+            └── TC-150.md
 ```
 
 Catatan: Struktur folder di atas merupakan gambaran pengelompokan dokumentasi. File yang belum diisi atau belum diuji tidak dianggap sebagai test case yang sudah selesai.
@@ -104,6 +115,7 @@ Pengujian masih berlangsung dan dokumentasi akan terus diperbarui seiring dengan
 
 **Current Progress:**
 - TC-001 sampai TC-139 telah memiliki dokumentasi awal.
+- `TEST_CASE_OYEN_TEMBUS_PTN.md` telah ditambahkan berisi 98 Test Case lintas modul **Onboarding, Login & Sign Up** (21 TC), **Exercise** (50 TC), dan **Premium** (27 TC) beserta 53 file evidence di `evidence/onboarding/`, `evidence/exercise/`, dan `evidence/premium/`.
 - Beberapa test case masih memerlukan pengujian lanjutan.
 - TC-140 dan seterusnya akan ditambahkan sesuai perkembangan pengujian.
 
