@@ -206,17 +206,36 @@ def infer_module_group(tc_id: str, md_path: Path) -> str:
 def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
     content = md_path.read_text(encoding="utf-8")
     lines = content.splitlines()
-    # More flexible regex to match TC IDs with optional dashes/colons and titles
+    
+    # Pattern for your format: ### TC-ID — Title
     heading_re = re.compile(r"^###\s+(TC-[A-Z0-9-]+)(?:\s*[:—–-]\s*|\s+)(.+?)\s*$")
+    # Pattern for your table format: | **Field** | Value |
     row_re = re.compile(r"^\|\s*\*\*([^*]+)\*\*\s*\|\s*(.*?)\s*\|$")
+    # Pattern for partner's list format: **Field:** Value
+    list_re = re.compile(r"^\*\*([^*:]+):\*\*\s*(.*)$")
 
     test_cases: list[TestCase] = []
     current_tc: TestCase | None = None
 
+    # Fallback for partner's files that don't have ### heading
+    if not any(heading_re.match(l) for l in lines):
+        # Look for TC ID in the text to start a case
+        for line in lines:
+            m = list_re.match(line)
+            if m and m.group(1).strip().lower() == "tc id":
+                tc_id = clean_inline_code(m.group(2))
+                current_tc = TestCase(
+                    tc_id=tc_id,
+                    title=f"Test Case {tc_id}", # Fallback title
+                    source_file=md_path.name,
+                    module_group=infer_module_group(tc_id, md_path),
+                )
+                break
+
     for line in lines:
         heading_match = heading_re.match(line)
         if heading_match:
-            if current_tc is not None:
+            if current_tc is not None and current_tc.tc_id:
                 test_cases.append(current_tc)
             tc_id = heading_match.group(1).strip()
             current_tc = TestCase(
@@ -230,33 +249,36 @@ def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
         if current_tc is None:
             continue
 
-        # Stop collecting current TC fields if we hit a new top-level section heading
-        if line.startswith("## "):
-            test_cases.append(current_tc)
-            current_tc = None
-            continue
-
+        # Match either table row or list item
         row_match = row_re.match(line)
-        if not row_match:
+        list_match = list_re.match(line)
+        
+        if not (row_match or list_match):
             continue
 
-        field_name = row_match.group(1).strip().lower()
-        raw_val = row_match.group(2).strip()
+        match = row_match or list_match
+        field_name = match.group(1).strip().lower().rstrip(":")
+        raw_val = match.group(2).strip()
 
-        if field_name == "test case id":
+        if field_name in ("test case id", "tc id"):
             parsed_id = clean_inline_code(raw_val)
             if parsed_id:
                 current_tc.tc_id = parsed_id
                 current_tc.module_group = infer_module_group(parsed_id, md_path)
-        elif field_name == "modul / fitur":
-            current_tc.module_feature = raw_val
-        elif field_name == "tipe / prioritas":
-            parts = re.split(r"\\?\|", raw_val)
-            if len(parts) >= 1:
-                current_tc.tc_type = clean_inline_code(parts[0])
-            if len(parts) >= 2:
-                current_tc.priority = clean_inline_code(parts[1])
-        elif field_name == "referensi prd":
+        elif field_name in ("modul / fitur", "module", "feature"):
+            current_tc.module_feature = (current_tc.module_feature + " " + raw_val).strip()
+        elif field_name in ("tipe / prioritas", "test type", "priority"):
+            if field_name == "priority":
+                current_tc.priority = clean_inline_code(raw_val)
+            elif field_name == "test type":
+                current_tc.tc_type = clean_inline_code(raw_val)
+            else:
+                parts = re.split(r"\\?\|", raw_val)
+                if len(parts) >= 1: current_tc.tc_type = clean_inline_code(parts[0])
+                if len(parts) >= 2: current_tc.priority = clean_inline_code(parts[1])
+        elif field_name in ("test scenario", "title"):
+            current_tc.title = raw_val
+        elif field_name in ("referensi prd", "prd ref"):
             current_tc.prd_ref = raw_val
         elif field_name == "preconditions":
             current_tc.preconditions = raw_val
@@ -273,10 +295,19 @@ def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
         elif field_name == "evidence":
             for label, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", raw_val):
                 rel_clean = target.lstrip("./")
-                abs_path = (md_path.parent / target).resolve()
-                current_tc.evidences.append(
-                    EvidenceItem(label=label.strip(), rel_path=rel_clean, abs_path=abs_path)
-                )
+                # Handle relative pathing from subfolders
+                try:
+                    abs_path = (md_path.parent / target).resolve()
+                    current_tc.evidences.append(
+                        EvidenceItem(label=label.strip(), rel_path=rel_clean, abs_path=abs_path)
+                    )
+                except:
+                    pass
+
+    if current_tc is not None and current_tc.tc_id:
+        test_cases.append(current_tc)
+
+    return test_cases
 
     if current_tc is not None:
         test_cases.append(current_tc)
