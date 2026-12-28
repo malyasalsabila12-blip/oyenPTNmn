@@ -1992,3 +1992,5 @@
 | **Actual Result** | **Gagal (`Fail`)** — Akun dengan status **Premium Aktif** tetap **berhasil dihapus** secara langsung tanpa pemblokiran atau kewajiban membatalkan langganan aktif terlebih dahulu *(berisiko menyebabkan pengguna kehilangan akses berbayar maupun tetap tertagih auto-renewal)*. |
 | **Evidence** | [tc_prm_29.mp4](./evidence/premium/tc_prm_29.mp4) |
 | **Status** | `Fail` |
+
+<!-- Last Sync: 2026-12-28 14:24:19 -->
