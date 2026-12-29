@@ -28,47 +28,36 @@ Pengujian menggunakan pendekatan **Black Box Testing**, yaitu menguji aplikasi b
 
 ## Struktur Test Cases
 
-Dokumentasi test case disusun berdasarkan halaman atau modul aplikasi.
+Seluruh dokumentasi test case dari semua fitur dikonsolidasikan ke dalam **satu file tunggal**: [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md).
 
-| Rentang / Kode TC | Modul / Halaman | Lokasi |
-|---|---|---|
-| TC-001 – TC-052 | Homepage | [`test-cases/Homepage/`](./test-cases/Homepage) |
-| TC-053 – TC-104 | Insight | [`test-cases/Insight/`](./test-cases/Insight) |
-| TC-105 – TC-122 | Insight – PTN | [`test-cases/Insight/`](./test-cases/Insight) |
-| TC-123 – TC-139 | Lainnya | [`test-cases/Lainnya/`](./test-cases/Lainnya) |
-| `TC-LOG-01` – `TC-LOG-02`, `TC-SGN-01` – `TC-SGN-19` (21 TC) | Onboarding, Login & Sign Up | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
-| `TC-EXC-01` – `TC-EXC-50` (50 TC) | Exercise | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
-| `TC-PRM-01` – `TC-PRM-27` (27 TC) | Premium | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md) |
+| Bagian | Rentang / Kode TC | Modul / Halaman | Jumlah TC | Lokasi |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | `TC-LOG-01` – `TC-LOG-03`, `TC-SGN-02` – `TC-SGN-27`, `TC-ONB-01` – `TC-ONB-20` | Onboarding, Login & Sign Up | **44** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-1--modul-onboarding-login--sign-up) |
+| 2 | `TC-EXC-01` – `TC-EXC-75` | Exercise | **75** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-2--modul-exercise) |
+| 3 | `TC-PRM-01` – `TC-PRM-52` | Premium | **50** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-3--modul-premium) |
+| 4 | `TC-001` – `TC-052`, `TC-151` – `TC-152` | Homepage & Learning Path | **54** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-4--modul-homepage--learning-path) |
+| 5 | `TC-053` – `TC-122`, `TC-153` | Insight & PTN Insight | **71** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-5--modul-insight--ptn-insight) |
+| 6 | `TC-123` – `TC-150`, `TC-154` – `TC-155` | Lainnya | **30** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-6--modul-lainnya) |
 
-**Total dokumentasi sementara: 237 Test Cases** (`139 TC` pada folder `test-cases/` + `98 TC` pada [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md)).
+**Total dokumentasi: 324 Test Cases** dalam satu file master [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md).
 
 ## Struktur Folder
 
 ```text
 .
 ├── README.md
-├── TEST_CASE_OYEN_TEMBUS_PTN.md   # 98 TC (Onboarding/Login, Exercise & Premium)
+├── PRD_COMPLIANCE_REPORT_OYEN_TEMBUS_PTN.md
+├── TEST_CASE_OYEN_TEMBUS_PTN.md   # Single master file berisi seluruh 324 TC (semua 6 modul)
 ├── evidence/
 │   ├── TC-001-...                 # Evidence Homepage / Insight / Lainnya
 │   ├── onboarding/                # Evidence TC-LOG & TC-SGN (14 file)
+│   ├── onboarding_mcp/            # Evidence eksekusi live mobile-mcp Onboarding (73 file)
 │   ├── exercise/                  # Evidence TC-EXC (18 file)
 │   └── premium/                   # Evidence TC-PRM (21 file)
-└── test-cases/
-    ├── Homepage/
-    │   └── ...
-    ├── Insight/
-    │   └── Shared/
-    │       ├── TC-053.md
-    │       ├── ...
-    │       └── TC-122.md
-    └── Lainnya/
-        └── Shared/
-            ├── TC-123.md
-            ├── ...
-            └── TC-150.md
+├── scripts/
+│   ├── push_tc_to_trello.py       # Auto-sync TC ke Trello
+│   └── validate_tc_master.py      # Validator otomatis jumlah TC, sinkronisasi status, anchor & evidence
 ```
-
-Catatan: Struktur folder di atas merupakan gambaran pengelompokan dokumentasi. File yang belum diisi atau belum diuji tidak dianggap sebagai test case yang sudah selesai.
 
 ## Format Test Case
 
@@ -114,10 +103,9 @@ Setiap test case memiliki informasi berikut:
 Pengujian masih berlangsung dan dokumentasi akan terus diperbarui seiring dengan bertambahnya halaman, fitur, dan skenario yang diuji.
 
 **Current Progress:**
-- TC-001 sampai TC-139 telah memiliki dokumentasi awal.
-- `TEST_CASE_OYEN_TEMBUS_PTN.md` telah ditambahkan berisi 98 Test Case lintas modul **Onboarding, Login & Sign Up** (21 TC), **Exercise** (50 TC), dan **Premium** (27 TC) beserta 53 file evidence di `evidence/onboarding/`, `evidence/exercise/`, dan `evidence/premium/`.
-- Beberapa test case masih memerlukan pengujian lanjutan.
-- TC-140 dan seterusnya akan ditambahkan sesuai perkembangan pengujian.
+- Seluruh **324 Test Case** dari 6 modul (**Onboarding, Login & Sign Up** 44 TC, **Exercise** 75 TC, **Premium** 50 TC, **Homepage & Learning Path** 54 TC, **Insight & PTN Insight** 71 TC, dan **Lainnya** 30 TC) telah dikonsolidasikan ke dalam satu file tunggal [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md).
+- Progres eksekusi saat ini: **170 Pass**, **12 Fail**, **6 Partial**, **21 Evidence Attached** *(Pending Video Triage)*, **3 In Progress**, dan **112 Not Executed / Not Run**.
+- Beberapa test case masih memerlukan pengujian lanjutan dan konfirmasi status akhir.
 
 ## Auto-Sync GitHub → Trello (GitHub Actions)
 

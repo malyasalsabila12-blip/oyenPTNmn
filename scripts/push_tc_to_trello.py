@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Push Markdown QA Test Cases (*_TC.md) to a Trello board via Trello REST API.
 
 Features:
@@ -34,7 +34,7 @@ from typing import Any
 
 TRELLO_API_BASE = "https://api.trello.com/1"
 MAX_TRELLO_DESC_LEN = 16000
-DEFAULT_STATUS_ORDER = ["Not Executed", "Evidence Attached", "Pass", "Fail", "In Progress", "Blocked"]
+DEFAULT_STATUS_ORDER = ["Not Executed", "Evidence Attached", "In Progress", "Partial", "Pass", "Fail", "Blocked"]
 
 PRIORITY_COLORS = {
     "Critical": "red",
@@ -88,6 +88,9 @@ class TestCase:
     account_type: str = ""
     test_scenario: str = ""
     notes: str = ""
+    risk_info: str = ""
+    acceptance_criteria: str = ""
+    env_tools: str = ""
 
 
 def configure_console_encoding() -> None:
@@ -176,19 +179,24 @@ def clean_inline_code(text: str) -> str:
 
 
 def normalize_status(status_raw: str) -> str:
-    cleaned = clean_inline_code(status_raw).strip()
+    # Strip trailing parenthetical notes like "*(Pending Video Triage)*"
+    first_line = status_raw.splitlines()[0] if status_raw else ""
+    first_line = re.sub(r"\*?\([^)]*\)\*?", "", first_line).strip()
+    cleaned = clean_inline_code(first_line).strip()
     upper = cleaned.upper()
     if upper == "PASS":
         return "Pass"
     if upper == "FAIL":
         return "Fail"
+    if upper == "PARTIAL":
+        return "Partial"
     if upper in ("NOT RUN", "NOT EXECUTED"):
         return "Not Executed"
     if upper == "IN PROGRESS":
         return "In Progress"
     if upper == "BLOCKED":
         return "Blocked"
-    if upper == "EVIDENCE ATTACHED":
+    if upper.startswith("EVIDENCE ATTACHED"):
         return "Evidence Attached"
     if not cleaned:
         return "Not Executed"
@@ -215,6 +223,7 @@ DEFAULT_TC_FILE = "TEST_CASE_OYEN_TEMBUS_PTN.md"
 TC_PREFIX_MODULES = {
     "TC-LOG": "Onboarding",
     "TC-SGN": "Onboarding",
+    "TC-ONB": "Onboarding",
     "TC-EXC": "Exercise",
     "TC-PRM": "Premium",
 }
@@ -225,6 +234,14 @@ def infer_module_group(tc_id: str, md_path: Path) -> str:
     for prefix, module_name in TC_PREFIX_MODULES.items():
         if upper_id.startswith(prefix + "-") or upper_id == prefix:
             return module_name
+    m_num = re.match(r"^TC-(\d+)$", upper_id)
+    if m_num:
+        num = int(m_num.group(1))
+        if num <= 52 or num in (151, 152):
+            return "Homepage"
+        if num <= 122 or num == 153:
+            return "Insight"
+        return "Lainnya"
     parts = md_path.parts
     if "test-cases" in parts:
         idx = parts.index("test-cases")
@@ -273,6 +290,9 @@ FIELD_NAME_MAP = {
     "catatan": "notes",
     "referensi prd": "prd_ref",
     "prd ref": "prd_ref",
+    "risk id / level": "risk_info",
+    "acceptance criteria (given/when/then)": "acceptance_criteria",
+    "environment & testability tools": "env_tools",
 }
 
 
@@ -290,7 +310,7 @@ def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
     current_field: str | None = None
     field_buffer: list[str] = []
 
-    heading_re = re.compile(r"^(?:#+\s*)?(TC-[A-Z0-9-]+)\s+[—–-]\s+(.+?)\s*$", re.IGNORECASE)
+    heading_re = re.compile(r"^#{2,3}\s+(TC-[A-Z0-9-]+)\s+[—–-]\s+(.+?)\s*$", re.IGNORECASE)
     table_row_re = re.compile(r"^\|\s*\*\*([^*]+)\*\*\s*\|\s*(.*?)\s*\|$")
     kv_re = re.compile(r"^\s*(?:\#+\s*|\*\*|\*)*\s*([A-Za-z0-9\s\/-]+?)\s*(?:\*\*|\*)*:\s*(.*)$")
 
@@ -364,6 +384,12 @@ def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
                     )
         elif current_field == "notes":
             current_tc.notes = raw_val
+        elif current_field == "risk_info":
+            current_tc.risk_info = raw_val
+        elif current_field == "acceptance_criteria":
+            current_tc.acceptance_criteria = raw_val
+        elif current_field == "env_tools":
+            current_tc.env_tools = raw_val
 
         current_field = None
 
@@ -438,16 +464,20 @@ def parse_tc_markdown(md_path: Path, repo_root: Path) -> list[TestCase]:
                 module_group=infer_module_group("", md_path),
             )
 
+        if stripped == "---":
+            flush_field()
+            continue
+
         table_match = table_row_re.match(stripped)
         if table_match:
             raw_field = table_match.group(1).strip().lower()
             val = table_match.group(2).strip()
             field_key = FIELD_NAME_MAP.get(raw_field)
+            flush_field()
             if field_key:
-                flush_field()
                 current_field = field_key
                 field_buffer.append(val)
-                continue
+            continue
 
         kv_match = kv_re.match(stripped)
         if kv_match:
@@ -497,6 +527,10 @@ def format_card_description(tc: TestCase, github_base: str) -> str:
     ]
     if tc.prd_ref:
         sections.append(f"**Referensi PRD:** {clean_md_cell(tc.prd_ref, github_base)}")
+    if tc.risk_info:
+        sections.append(f"**Risk ID / Level:** {clean_md_cell(tc.risk_info, github_base)}")
+    if tc.env_tools:
+        sections.append(f"**Environment & Tools:** {clean_md_cell(tc.env_tools, github_base)}")
 
     sections.extend([
         f"**Sumber Dokumen:** {source_link}",
@@ -516,6 +550,13 @@ def format_card_description(tc: TestCase, github_base: str) -> str:
         "### Actual Result",
         clean_md_cell(tc.actual_result, github_base) or "-",
     ])
+
+    if tc.acceptance_criteria:
+        sections.extend([
+            "",
+            "### Acceptance Criteria (Given/When/Then)",
+            clean_md_cell(tc.acceptance_criteria, github_base),
+        ])
 
     if tc.evidences:
         sections.append("")
@@ -721,6 +762,7 @@ def resolve_status_list_name(status: str) -> str:
     env_map = {
         "Not Executed": os.environ.get("TRELLO_LIST_NOT_EXECUTED", "").strip(),
         "Evidence Attached": os.environ.get("TRELLO_LIST_EVIDENCE_ATTACHED", "").strip(),
+        "Partial": os.environ.get("TRELLO_LIST_PARTIAL", "").strip(),
         "Pass": os.environ.get("TRELLO_LIST_PASS", "").strip(),
         "Fail": os.environ.get("TRELLO_LIST_FAIL", "").strip(),
         "In Progress": os.environ.get("TRELLO_LIST_IN_PROGRESS", "").strip(),
@@ -1001,7 +1043,8 @@ def sync_to_trello(
         for ev in tc.evidences:
             file_name_lower = ev.abs_path.name.lower()
             label_lower = ev.label.lower()
-            fallback_url = f"{github_base}/{ev.rel_path}" if github_base else ""
+            encoded_rel = urllib.parse.quote(ev.rel_path, safe="/")
+            fallback_url = f"{github_base}/{encoded_rel}" if github_base else ""
 
             if (
                 file_name_lower in existing_names
