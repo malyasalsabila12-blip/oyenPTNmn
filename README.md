@@ -39,7 +39,7 @@ Seluruh dokumentasi test case dari semua fitur dikonsolidasikan ke dalam **satu 
 | 5 | `TC-053` – `TC-122`, `TC-153` | Insight & PTN Insight | **71** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-5--modul-insight--ptn-insight) |
 | 6 | `TC-123` – `TC-150`, `TC-154` – `TC-155` | Lainnya | **30** | [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md#bagian-6--modul-lainnya) |
 
-**Total dokumentasi: 324 Test Cases** dalam satu file master [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md).
+**Total dokumentasi: 436 ID Test Case numerik unik**, terdiri dari 155 ID di file master dan 281 ID di file Markdown terpisah (TC-156 sampai TC-436).
 
 ## Struktur Folder
 
@@ -47,7 +47,10 @@ Seluruh dokumentasi test case dari semua fitur dikonsolidasikan ke dalam **satu 
 .
 ├── README.md
 ├── PRD_COMPLIANCE_REPORT_OYEN_TEMBUS_PTN.md
-├── TEST_CASE_OYEN_TEMBUS_PTN.md   # Single master file berisi seluruh 324 TC (semua 6 modul)
+├── TEST_CASE_OYEN_TEMBUS_PTN.md   # Master file berisi 324 TC dari 6 modul
+├── test-cases/
+│   └── Lainnya/
+│       └── Shared/                 # TC-156 sampai TC-436 (281 file)
 ├── evidence/
 │   ├── TC-001-...                 # Evidence Homepage / Insight / Lainnya
 │   ├── onboarding/                # Evidence TC-LOG & TC-SGN (14 file)
@@ -103,7 +106,8 @@ Setiap test case memiliki informasi berikut:
 Pengujian masih berlangsung dan dokumentasi akan terus diperbarui seiring dengan bertambahnya halaman, fitur, dan skenario yang diuji.
 
 **Current Progress:**
-- Seluruh **324 Test Case** dari 6 modul (**Onboarding, Login & Sign Up** 44 TC, **Exercise** 75 TC, **Premium** 50 TC, **Homepage & Learning Path** 54 TC, **Insight & PTN Insight** 71 TC, dan **Lainnya** 30 TC) telah dikonsolidasikan ke dalam satu file tunggal [`TEST_CASE_OYEN_TEMBUS_PTN.md`](./TEST_CASE_OYEN_TEMBUS_PTN.md).
+- Sebanyak **436 Test Case** dari seluruh dokumentasi (**Onboarding, Login & Sign Up** 44 TC, **Exercise** 75 TC, **Premium** 50 TC, **Homepage & Learning Path** 54 TC, **Insight & PTN Insight** 71 TC, dan **Lainnya** 30 TC) terdokumentasi dalam file master dan file Markdown terpisah.
+- TC-156 sampai TC-436 (281 file) berada di folder `test-cases/Lainnya/Shared/`.
 - Progres eksekusi saat ini: **170 Pass**, **12 Fail**, **6 Partial**, **21 Evidence Attached** *(Pending Video Triage)*, **3 In Progress**, dan **112 Not Executed / Not Run**.
 - Beberapa test case masih memerlukan pengujian lanjutan dan konfirmasi status akhir.
 
