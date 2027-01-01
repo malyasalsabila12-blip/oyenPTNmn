@@ -9,7 +9,7 @@
 | **Fokus Pengujian** | Functional, Access Control, Scoring & Resilience — Positive, Negative, Boundary, Edge Case, **User Critical Journey (UCJ)**, dan **Risk-Based Testing (RBT)** (`Likelihood 1–5 × Impact 1–5 = Risk Score 1–25`) beserta **Acceptance Criteria (AC)** |
 | **Sumber Acuan** | PRD `OyenTembusPTN.pdf` Version 1.0 (§3.1, Learning Center, Mini Tryout, Full Tryout & TO Akbar, Clash, PawPlay, Jurnal Soal, & Gamification XP — hlm. 3–4, 22–63, 69, 111) & Observasi Live `mobile-mcp` di dalam tab `Exercise` (`192.168.1.14:41929`, Navigation Lock) |
 | **Total Test Case** | **75 Test Case** (`22 Positive` \| `16 Negative` \| `6 Boundary` \| `6 Edge Case` \| `8 User Critical Journey` \| `17 Risk-Based Testing`) |
-| **Progres Eksekusi** | **17 Pass** \| **2 Fail** \| **5 Partial** (`TC-EXC-05`, `TC-EXC-13`, `TC-EXC-34`, `TC-EXC-49`, `TC-EXC-50`) \| **51 Not Executed** *(termasuk `TC-EXC-51` s.d. `TC-EXC-75`)* |
+| **Progres Eksekusi** | **17 Pass** \| **3 Fail** \| **3 Partial** (`TC-EXC-05`, `TC-EXC-13`, `TC-EXC-49`) \| **52 Not Executed** *(termasuk `TC-EXC-51` s.d. `TC-EXC-75`)* |
 | **Relasi Bug Eksisting** | [BUG-02](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-02) (Pencarian materi tidak menerima input), [BUG-08](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-08) (Ketidaksesuaian jumlah soal Drill 50 vs 10), [BUG-09](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-09) (Bookmark soal tidak berfungsi), [BUG-13](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-13) (Link Tantangan Teman gagal memuat soal), [BUG-20](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-20) (Filter search pencarian rumus tidak berfungsi), [BUG-04](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-04) (Bahasa campuran ID/EN), [BUG-24](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-24) (*Back stack* melompat ke Beranda — terkonfirmasi live saat observasi MCP) |
 | **Status Dokumen** | In Progress |
 
@@ -63,7 +63,7 @@
 | `TC-EXC-47` | `RISK-EX-03` | `High (16)` | Mini & Full TO | Peringatan/konfirmasi ketat saat menekan **Submit** sementara masih terdapat soal berstatus belum dijawab | Negative | High | hlm. 26, 39, 41 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-48` | `RISK-EX-03` | `High (16)` | Full Tryout | Penolakan melompati urutan subtes secara acak sebelum subtes sebelumnya diselesaikan/di-submit | Negative | High | hlm. 41 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-49` | `RISK-EX-06` | `Medium (10)` | Clash | Pembatalan matchmaking (*Cancel*) & penanganan *timeout* saat lawan tidak ditemukan pada `Random`/`Public` | Negative | Medium | hlm. 47 | `Partial` | `2027-01-01` | QA Live (MCP) | - |
-| `TC-EXC-50` | `RISK-EX-06` | `Medium (10)` | PawPlay | Penolakan mulai sesi tanpa memilih subtes/kompetensi & konfirmasi keluar di tengah sesi PawPlay | Negative | Medium | hlm. 59, 61 | `Partial` | `2027-01-01` | QA Live (MCP) | - |
+| `TC-EXC-50` | `RISK-EX-06` | `Medium (10)` | PawPlay | Penolakan mulai sesi tanpa memilih subtes/kompetensi & konfirmasi keluar di tengah sesi PawPlay | Negative | Medium | hlm. 59, 61 | `Fail` | `2027-01-01` | QA Live (MCP) | - |
 
 ### C. Boundary Cases (6 Test Case)
 
@@ -369,8 +369,9 @@
 | **Test Data** | Pertanyaan lanjutan ke Oyen AI: `"Jelaskan langkah cepat untuk menyelesaikan soal ini dengan cara lain"`. |
 | **Test Steps** | 1. Dari halaman pembahasan salah satu soal, ketuk tombol **Tanya Oyen / AI Pembahasan Soal**.<br>2. Pastikan konteks soal otomatis terlampir pada sesi chat AI.<br>3. Kirim pertanyaan lanjutan sesuai *Test Data*, lalu kirim minimal 2 pertanyaan *follow-up* berikutnya dalam percakapan yang sama maupun sesi baru. |
 | **Expected Result** | 1. **AI Pembahasan Soal** terbuka langsung tanpa paywall maupun peringatan batas percakapan Free.<br>2. Oyen AI merespons relevan sesuai konteks soal yang sedang dibahas dengan penjelasan langkah yang jelas.<br>3. Pengguna Premium dapat melakukan tanya-jawab berulang secara lancar. |
-| **Actual Result** | `-` |
-| **Status** | `Not Executed` |
+| **Actual Result** | Lobby Clash dan opsi Random Match berhasil dibuka. Pencarian Random Match langsung menemukan lawan dan memasuki pertandingan, sehingga skenario cancel sebelum lawan ditemukan serta timeout Public Challenge belum berhasil diverifikasi pada sesi ini. |
+| **Evidence** | [tc_exc_49_clash_lobby_opened.png](../evidence/exercise/tc_exc_49_clash_lobby_opened.png)<br>[tc_exc_49_random_match_queue.png](../evidence/exercise/tc_exc_49_random_match_queue.png)<br>[tc_exc_49_back_from_match.png](../evidence/exercise/tc_exc_49_back_from_match.png) |
+| **Status** | `Partial` |
 
 ---
 
@@ -406,8 +407,9 @@
 | **Test Data** | Soal referensi pada subtes `Pengetahuan Kuantitatif` / `Penalaran Umum` kompetensi tertentu. |
 | **Test Steps** | 1. Pada layar **Pembahasan** soal di hasil Mini Tryout, ketuk tombol **Kerjakan Soal Sejenis**.<br>2. Tunggu sistem memuat/men-generate soal sejenis.<br>3. Bandingkan kompetensi dan tipe soal baru terhadap soal referensi.<br>4. Jawab soal sejenis tersebut hingga selesai dan lihat pembahasannya. |
 | **Expected Result** | 1. Fitur **Kerjakan Soal Sejenis** langsung terbuka tanpa paywall bagi akun Premium.<br>2. Sistem berhasil menampilkan soal latihan baru dengan **kompetensi/topik yang sama** namun bukan sekadar layar kosong atau error.<br>3. Jawaban pengguna dapat disubmit, dinilai benar/salah, dan menampilkan pembahasan. |
-| **Actual Result** | `-` |
-| **Status** | `Not Executed` |
+| **Actual Result** | Setup PawPlay Chill dengan 5 soal dan subtes PK berhasil dimulai. Setelah menjawab soal 1 dan membuka soal 2, tombol kembali/close tidak menampilkan dialog konfirmasi; aplikasi kembali langsung ke layar setup PawPlay sehingga perilaku keluar tidak sesuai ekspektasi TC. |
+| **Evidence** | [tc_exc_50_pawplay_setup_validated.png](../evidence/exercise/tc_exc_50_pawplay_setup_validated.png)<br>[tc_exc_50_pawplay_session_started.png](../evidence/exercise/tc_exc_50_pawplay_session_started.png)<br>[tc_exc_50_answer1_selected.png](../evidence/exercise/tc_exc_50_answer1_selected.png)<br>[tc_exc_50_pawplay_question2.png](../evidence/exercise/tc_exc_50_pawplay_question2.png)<br>[tc_exc_50_no_exit_confirmation.png](../evidence/exercise/tc_exc_50_no_exit_confirmation.png) |
+| **Status** | `Fail` |
 
 ---
 
