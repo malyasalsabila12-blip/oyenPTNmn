@@ -9,7 +9,7 @@
 | **Fokus Pengujian** | Functional, Access Control, Scoring & Resilience — Positive, Negative, Boundary, Edge Case, **User Critical Journey (UCJ)**, dan **Risk-Based Testing (RBT)** (`Likelihood 1–5 × Impact 1–5 = Risk Score 1–25`) beserta **Acceptance Criteria (AC)** |
 | **Sumber Acuan** | PRD `OyenTembusPTN.pdf` Version 1.0 (§3.1, Learning Center, Mini Tryout, Full Tryout & TO Akbar, Clash, PawPlay, Jurnal Soal, & Gamification XP — hlm. 3–4, 22–63, 69, 111) & Observasi Live `mobile-mcp` di dalam tab `Exercise` (`192.168.1.14:41929`, Navigation Lock) |
 | **Total Test Case** | **75 Test Case** (`22 Positive` \| `16 Negative` \| `6 Boundary` \| `6 Edge Case` \| `8 User Critical Journey` \| `17 Risk-Based Testing`) |
-| **Progres Eksekusi** | **17 Pass** \| **2 Fail** \| **2 Partial** (`TC-EXC-05`, `TC-EXC-13`) \| **54 Not Executed** *(termasuk `TC-EXC-51` s.d. `TC-EXC-75`)* |
+| **Progres Eksekusi** | **17 Pass** \| **2 Fail** \| **5 Partial** (`TC-EXC-05`, `TC-EXC-13`, `TC-EXC-34`, `TC-EXC-49`, `TC-EXC-50`) \| **51 Not Executed** *(termasuk `TC-EXC-51` s.d. `TC-EXC-75`)* |
 | **Relasi Bug Eksisting** | [BUG-02](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-02) (Pencarian materi tidak menerima input), [BUG-08](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-08) (Ketidaksesuaian jumlah soal Drill 50 vs 10), [BUG-09](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-09) (Bookmark soal tidak berfungsi), [BUG-13](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-13) (Link Tantangan Teman gagal memuat soal), [BUG-20](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-20) (Filter search pencarian rumus tidak berfungsi), [BUG-04](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-04) (Bahasa campuran ID/EN), [BUG-24](https://github.com/malyasalsabila12-blip/oyenPTN/blob/main/BUG_REPORT_OYEN_TEMBUS_PTN.md#bug-24) (*Back stack* melompat ke Beranda — terkonfirmasi live saat observasi MCP) |
 | **Status Dokumen** | In Progress |
 
@@ -34,7 +34,7 @@
 | `TC-EXC-31` | `RISK-EX-01` | `High (16)` | Learning Center *(Premium)* | Akses & pemutaran **Video Pembelajaran Eksklusif** tanpa paywall pada akun Premium | Positive | High | hlm. 23–24 | `Pass` | `2026-12-28` | QA Manual | - |
 | `TC-EXC-32` | `RISK-EX-01` | `High (16)` | Learning Center *(Premium)* | Pengerjaan **Latihan Tingkat Lanjut (`Medium` & `Hard`)** & tampilan **Pembahasan Mendalam** | Positive | High | hlm. 11, 23–24 | `Pass` | `2026-12-28` | QA Manual | - |
 | `TC-EXC-33` | `RISK-EX-01` | `High (16)` | Learning Center *(Premium)* | Penggunaan **AI Pembahasan Soal (Oyen AI)** pada layar pembahasan tanpa batas kuota Free | Positive | High | hlm. 23–24 | `Not Executed` | `-` | `-` | - |
-| `TC-EXC-34` | `RISK-EX-04` | `Medium (9)` | Learning Center *(Tools)* | Filter kesulitan & status penguasaan serta akses **Catatan Materi**, **Formula Pocket**, dan **Flash Cards** | Positive | Medium | hlm. 23 | `Not Executed` | `-` | `-` | - |
+| `TC-EXC-34` | `RISK-EX-04` | `Medium (9)` | Learning Center *(Tools)* | Filter kesulitan & status penguasaan serta akses **Catatan Materi**, **Formula Pocket**, dan **Flash Cards** | Positive | Medium | hlm. 23 | `Partial` | `2027-01-01` | QA Live (MCP) | - |
 | `TC-EXC-35` | `RISK-EX-01` | `High (16)` | Mini Tryout *(Premium)* | Fitur **Kerjakan Soal Sejenis** (generate langsung dari halaman Pembahasan Mini Tryout) | Positive | High | hlm. 27 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-36` | `RISK-EX-02` | `High (16)` | Deep Analysis *(Premium)* | Tampilan lengkap **Advance Deep Analysis — Mistake Pattern** (5 kategori kesalahan & aksi tindak lanjut) | Positive | High | hlm. 27–29 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-37` | `RISK-EX-02` | `High (16)` | Deep Analysis *(Premium)* | Tampilan lengkap **Advance Deep Analysis — Time Trap Alert & Accuracy vs Speed** per subtes | Positive | High | hlm. 29–31 | `Not Executed` | `-` | `-` | - |
@@ -62,8 +62,8 @@
 | `TC-EXC-46` | `RISK-EX-02` | `High (16)` | Mini Tryout | Penolakan pemilihan/penggantian paket soal **Daily Mini Tryout** secara manual oleh pengguna | Negative | High | hlm. 25 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-47` | `RISK-EX-03` | `High (16)` | Mini & Full TO | Peringatan/konfirmasi ketat saat menekan **Submit** sementara masih terdapat soal berstatus belum dijawab | Negative | High | hlm. 26, 39, 41 | `Not Executed` | `-` | `-` | - |
 | `TC-EXC-48` | `RISK-EX-03` | `High (16)` | Full Tryout | Penolakan melompati urutan subtes secara acak sebelum subtes sebelumnya diselesaikan/di-submit | Negative | High | hlm. 41 | `Not Executed` | `-` | `-` | - |
-| `TC-EXC-49` | `RISK-EX-06` | `Medium (10)` | Clash | Pembatalan matchmaking (*Cancel*) & penanganan *timeout* saat lawan tidak ditemukan pada `Random`/`Public` | Negative | Medium | hlm. 47 | `Not Executed` | `-` | `-` | - |
-| `TC-EXC-50` | `RISK-EX-06` | `Medium (10)` | PawPlay | Penolakan mulai sesi tanpa memilih subtes/kompetensi & konfirmasi keluar di tengah sesi PawPlay | Negative | Medium | hlm. 59, 61 | `Not Executed` | `-` | `-` | - |
+| `TC-EXC-49` | `RISK-EX-06` | `Medium (10)` | Clash | Pembatalan matchmaking (*Cancel*) & penanganan *timeout* saat lawan tidak ditemukan pada `Random`/`Public` | Negative | Medium | hlm. 47 | `Partial` | `2027-01-01` | QA Live (MCP) | - |
+| `TC-EXC-50` | `RISK-EX-06` | `Medium (10)` | PawPlay | Penolakan mulai sesi tanpa memilih subtes/kompetensi & konfirmasi keluar di tengah sesi PawPlay | Negative | Medium | hlm. 59, 61 | `Partial` | `2027-01-01` | QA Live (MCP) | - |
 
 ### C. Boundary Cases (6 Test Case)
 
@@ -387,8 +387,9 @@
 | **Test Data** | Filter kesulitan: `Mudah`, `Sedang`, `Sulit`; Filter status: `Belum mulai`; Catatan uji: `"Rumus cepat barisan aritmatika Un = a + (n-1)b"`. |
 | **Test Steps** | 1. Terapkan filter tingkat kesulitan (`Mudah` → `Sedang` → `Sulit`) dan filter status penguasaan (`Belum mulai`), lalu amati daftar topik yang tampil.<br>2. Buka **Alat Belajar → Catatan Materi**, buat catatan baru berisi teks *Test Data*, simpan, lalu tutup dan buka kembali halaman Catatan.<br>3. Buka **Formula Pocket** dan **Flash Cards** (*Kartu Ilmu*), lalu buka salah satu kartu rumus/materi dan uji flip/navigasi antar kartu. |
 | **Expected Result** | 1. Daftar topik tersaring akurat mengikuti kombinasi filter kesulitan dan status penguasaan.<br>2. Catatan baru berhasil tersimpan permanen dan muncul kembali saat dibuka ulang.<br>3. **Formula Pocket** dan **Flash Cards** memuat konten rumus/konsep secara utuh dan dapat dinavigasi tanpa error. |
-| **Actual Result** | `-` |
-| **Status** | `Not Executed` |
+| **Actual Result** | Tampilan filter Tingkat dan Status telah terbuka pada halaman Latihan; seluruh kombinasi filter, Catatan Materi, Formula Pocket, dan Flash Cards belum dieksekusi end-to-end. |
+| **Evidence** | [tc_exc_34_difficulty_filter.png](../evidence/exercise/tc_exc_34_difficulty_filter.png) |
+| **Status** | `Partial` |
 
 ---
 
@@ -815,8 +816,9 @@
 | **Test Data** | Match Type: `Random Match` / `Public Challenge` pada subtes pilihan. |
 | **Test Steps** | 1. Mulai pencarian lawan (`Matchmaking`) pada mode **Random Match**.<br>2. Sebelum lawan ditemukan, segera ketuk tombol **Batal / Cancel** (atau tombol *Back*).<br>3. Verifikasi bahwa pengguna benar-benar keluar dari antrean matchmaking (tidak tiba-tiba ditarik masuk ke pertandingan setelah batal).<br>4. Mulai kembali pencarian pada mode **Public Challenge** di kondisi tidak ada lawan bergabung hingga melewati batas waktu tunggu (*timeout*). |
 | **Expected Result** | 1. Menekan **Batal** segera menghentikan pencarian, mengembalikan pengguna ke lobby **Clash**, dan tidak mencatat kekalahan (`Defeat`) maupun pengurangan Battle Points.<br>2. Jika batas waktu tunggu habis tanpa lawan, sistem menghentikan matchmaking secara *graceful* dengan pesan informatif (mis. `"Lawan tidak ditemukan, coba lagi"` atau opsi melawan Rival Oyen) tanpa *infinite loading*. |
-| **Actual Result** | `-` |
-| **Status** | `Not Executed` |
+| **Actual Result** | Navigasi telah mencapai layar Exercise yang memuat tab Clash, tetapi lobby Clash serta kontrol Cancel/timeout belum berhasil dibuka pada sesi eksekusi ini. |
+| **Evidence** | [tc_exc_49_clash_lobby.png](../evidence/exercise/tc_exc_49_clash_lobby.png) |
+| **Status** | `Partial` |
 
 ---
 
@@ -833,8 +835,9 @@
 | **Test Data** | Kasus A: Subtes/kompetensi dikosongkan (tidak dipilih) saat setup.<br>Kasus B: Mode `Chill` `10 soal`, pengguna keluar paksa lewat tombol `Back/Keluar` pada soal ke-`2` (baru jawab 1 soal). |
 | **Test Steps** | 1. Pada halaman setup **PawPlay**, coba tekan tombol **Mulai** tanpa memilih subtes/kompetensi wajib (atau deselect pilihan default jika memungkinkan).<br>2. Mulai sesi `Chill` `10 soal` dengan pilihan valid, jawab soal nomor `1`, lalu pada soal nomor `2` tekan tombol **Keluar / Back**.<br>3. Amati dialog konfirmasi keluar; pilih **Batal** terlebih dahulu lalu tekan **Keluar / Back** lagi dan konfirmasi **Keluar Sesi**. |
 | **Expected Result** | 1. Pada Kasus A, tombol **Mulai** nonaktif atau menampilkan pesan validasi untuk memilih subtes/kompetensi terlebih dahulu.<br>2. Pada Kasus B, menekan tombol keluar memunculkan dialog konfirmasi agar pengguna tidak keluar tidak sengaja; memilih **Batal** mempertahankan progres soal yang sedang berjalan.<br>3. Jika pengguna mengonfirmasi **Keluar Sesi**, sesi dihentikan dengan bersih tanpa *crash* dan tidak memberikan achievement penyelesaian penuh (mis. `Focus Mode` / `Personal Best` palsu). |
-| **Actual Result** | `-` |
-| **Status** | `Not Executed` |
+| **Actual Result** | Halaman Exercise dan tab PawPlay telah terverifikasi, tetapi setup sesi PawPlay serta validasi pilihan wajib dan dialog konfirmasi keluar belum berhasil dibuka pada eksekusi ini. |
+| **Evidence** | [batch1_execution_start.png](../evidence/exercise/batch1_execution_start.png) |
+| **Status** | `Partial` |
 
 ---
 
